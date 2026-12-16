@@ -47,4 +47,14 @@ public class LibroController {
             return ResponseEntity.ok(libros);
         }
     }
+
+    @GetMapping("/mas-antiguo")
+    public ResponseEntity<Object> findMasAntiguo(){
+        Libro libro=libroRepository.findFirstByOrderByAnioPublicacionAsc();
+        if (libro!=null){
+            return ResponseEntity.ok(libro);
+        }else  {
+            return ResponseEntity.status(HttpStatus.NOT_FOUND).body("Libro no encontrado");
+        }
+    }
 }
